@@ -21,7 +21,13 @@ def salary_calculator(request):
     if request.method == "POST":
         try:
             lesson_label = request.POST.get("lesson_label", "")
-            lesson_count = float(request.POST.get("lesson_count", 0))
+            # Accept either 'lesson_count' (number of 30-minute lessons) or 'duration_minutes' (total minutes)
+            duration_minutes = request.POST.get("duration_minutes")
+            if duration_minutes is not None and duration_minutes != "":
+                # each lesson is 30 minutes
+                lesson_count = float(duration_minutes) / 30.0
+            else:
+                lesson_count = float(request.POST.get("lesson_count", 0))
             question_count = float(request.POST.get("question_count", 0))
 
             rate = RATE_TABLE.get(lesson_label)
